@@ -1,0 +1,213 @@
+/* Dranzer Navbar */
+.dranzer-navbar {
+  background: #f21b3f;
+  padding: 0.7rem 1.5rem;
+  border: none;
+  box-shadow: 0 4px 14px rgba(200, 35, 51, 0.22);
+}
+
+.dranzer-nav-container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Left Brand: Phoenix Icon + Dranzer Title */
+.dranzer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.15rem 0;
+  margin-right: 0;
+  margin-left: 3rem;
+  text-decoration: none;
+}
+
+.dranzer-logo-icon {
+  font-size: 2.45rem;
+  color: #ffffff;
+  line-height: 1;
+  transition: transform 0.25s ease;
+}
+
+.dranzer-brand:hover .dranzer-logo-icon {
+  transform: scale(1.06) rotate(-4deg);
+}
+
+.dranzer-brand-text {
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 2rem;
+  letter-spacing: 0.04em;
+  line-height: 1;
+}
+
+/* Right Action Capsules */
+.dranzer-nav-list {
+  gap: 0.75rem;
+}
+
+.nav-capsule {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  border-radius: 9999px;
+  padding: 0.5rem 1.2rem !important;
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    transform 0.2s ease,
+    background-color 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.nav-capsule:hover {
+  transform: translateY(-1px);
+}
+
+.nav-capsule:active {
+  transform: translateY(0);
+}
+
+/* Add Task Capsule */
+.nav-capsule-task {
+  background-color: #ffffff;
+  color: #d92638 !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.nav-capsule-task:hover,
+.nav-capsule-task.is-active {
+  background-color: #fff0f2;
+  color: #b71c2b !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+}
+
+/* User Capsule */
+.nav-capsule-user {
+  background-color: rgba(255, 255, 255, 0.18);
+  color: #ffffff !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(6px);
+}
+
+.nav-capsule-user:hover {
+  background-color: rgba(255, 255, 255, 0.28);
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.7);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+/* Mobile & Tablet Toggler */
+.dranzer-navbar .dranzer-toggler {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.65rem;
+  height: 2.65rem;
+  color: #ffffff;
+  font-size: 1.15rem;
+  background-color: rgba(255, 255, 255, 0.14);
+  border: 1.5px solid rgba(255, 255, 255, 0.5);
+  border-radius: 9999px;
+  padding: 0;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.dranzer-navbar .dranzer-toggler:hover,
+.dranzer-navbar .dranzer-toggler.is-open {
+  background-color: rgba(255, 255, 255, 0.26);
+  border-color: rgba(255, 255, 255, 0.8);
+}
+
+.dranzer-navbar .dranzer-toggler:focus {
+  box-shadow: 0 0 0 0.2rem rgba(255, 255, 255, 0.28);
+}
+
+@media (min-width: 992px) {
+  .dranzer-navbar .dranzer-toggler {
+    display: none;
+  }
+}
+
+/* Tablet & Small Desktop (<= 991.98px) */
+@media (max-width: 991.98px) {
+  .dranzer-navbar {
+    padding: 0.65rem 1.25rem;
+  }
+
+  .dranzer-brand {
+    margin-left: 0.75rem;
+  }
+
+  .dranzer-collapse {
+    flex-basis: 100%;
+    margin-top: 0.75rem;
+    padding: 0.75rem;
+    border-radius: 1rem;
+    background-color: rgba(0, 0, 0, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .dranzer-nav-list {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.65rem;
+  }
+
+  .nav-capsule {
+    min-height: 44px;
+    padding: 0.55rem 1.25rem !important;
+  }
+}
+
+/* Phones (<= 575.98px) */
+@media (max-width: 575.98px) {
+  .dranzer-navbar {
+    padding: 0.6rem 0.9rem;
+  }
+
+  .dranzer-brand {
+    margin-left: 0;
+    gap: 0.5rem;
+  }
+
+  .dranzer-logo-icon {
+    font-size: 1.95rem;
+  }
+
+  .dranzer-brand-text {
+    font-size: 1.55rem;
+  }
+
+  .dranzer-nav-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    gap: 0.6rem;
+  }
+
+  .dranzer-nav-list .nav-item,
+  .dranzer-nav-list .nav-capsule {
+    width: 100%;
+  }
+}
+
+/* Very Narrow Phones (<= 359.98px) */
+@media (max-width: 359.98px) {
+  .dranzer-nav-list {
+    grid-template-columns: 1fr;
+  }
+}

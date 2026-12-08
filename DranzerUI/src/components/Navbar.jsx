@@ -1,44 +1,67 @@
-import React from "react";
+import React, { useState } from "react";
+import { Link, NavLink } from "react-router-dom";
+import "./navbar.css";
 
 const Navbar = () => {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  const closeMenu = () => setIsMenuOpen(false);
+
   return (
-    <nav className="navbar navbar-expand-lg bg-light">
-      <div className="container-fluid">
-        <a className="navbar-brand" href="#">
-          Navbar
-        </a>
+    <nav className="navbar navbar-expand-lg dranzer-navbar">
+      <div className="container-fluid dranzer-nav-container">
+        <Link className="navbar-brand dranzer-brand" to="/" onClick={closeMenu}>
+          <i
+            className="fa-brands fa-phoenix-framework dranzer-logo-icon"
+            aria-hidden="true"
+          ></i>
+          <span className="dranzer-brand-text">Dranzer</span>
+        </Link>
+
         <button
-          className="navbar-toggler"
+          className={`navbar-toggler dranzer-toggler${isMenuOpen ? " is-open" : ""}`}
           type="button"
-          data-bs-toggle="collapse"
-          data-bs-target="#navbarNav"
+          onClick={() => setIsMenuOpen((prev) => !prev)}
           aria-controls="navbarNav"
-          aria-expanded="false"
-          aria-label="Toggle navigation"
+          aria-expanded={isMenuOpen}
+          aria-label={isMenuOpen ? "Close navigation menu" : "Open navigation menu"}
         >
-          <span className="navbar-toggler-icon"></span>
+          <i
+            className={`fa-solid ${isMenuOpen ? "fa-xmark" : "fa-bars"}`}
+            aria-hidden="true"
+          ></i>
         </button>
-        <div className="collapse navbar-collapse" id="navbarNav">
-          <ul className="navbar-nav">
+
+        <div
+          className={`collapse navbar-collapse dranzer-collapse justify-content-end${
+            isMenuOpen ? " show" : ""
+          }`}
+          id="navbarNav"
+        >
+          <ul className="navbar-nav dranzer-nav-list ms-auto align-items-lg-center">
             <li className="nav-item">
-              <a className="nav-link active" aria-current="page" href="#">
-                Home
-              </a>
+              <NavLink
+                className={({ isActive }) =>
+                  `nav-link nav-capsule nav-capsule-task${
+                    isActive ? " is-active" : ""
+                  }`
+                }
+                to="/createNote"
+                onClick={closeMenu}
+              >
+                <i className="fa-solid fa-plus" aria-hidden="true"></i>
+                <span>Add Task</span>
+              </NavLink>
             </li>
             <li className="nav-item">
-              <a className="nav-link" href="#">
-                Features
-              </a>
-            </li>
-            <li className="nav-item">
-              <a className="nav-link" href="#">
-                Pricing
-              </a>
-            </li>
-            <li className="nav-item">
-              <a className="nav-link disabled" aria-disabled="true">
-                Disabled
-              </a>
+              <Link
+                className="nav-link nav-capsule nav-capsule-user"
+                to="#"
+                onClick={closeMenu}
+              >
+                <i className="fa-regular fa-circle-user" aria-hidden="true"></i>
+                <span>User</span>
+              </Link>
             </li>
           </ul>
         </div>
